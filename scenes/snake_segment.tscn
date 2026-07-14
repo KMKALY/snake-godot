@@ -1,0 +1,64 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/snake_segment.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/clay_head_1.png" id="2_h1"]
+[ext_resource type="Texture2D" path="res://assets/clay_head_2.png" id="3_h2"]
+[ext_resource type="Texture2D" path="res://assets/clay_head_3.png" id="4_h3"]
+[ext_resource type="Texture2D" path="res://assets/clay_body_1.png" id="5_b1"]
+[ext_resource type="Texture2D" path="res://assets/clay_body_2.png" id="6_b2"]
+[ext_resource type="Texture2D" path="res://assets/clay_body_3.png" id="7_b3"]
+[ext_resource type="Texture2D" path="res://assets/clay_tail_1.png" id="8_t1"]
+[ext_resource type="Texture2D" path="res://assets/clay_tail_2.png" id="9_t2"]
+[ext_resource type="Texture2D" path="res://assets/clay_tail_3.png" id="10_t3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_seg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_b3")
+}],
+"loop": true,
+"name": &"body",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h3")
+}],
+"loop": true,
+"name": &"head",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_t2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_t3")
+}],
+"loop": true,
+"name": &"tail",
+"speed": 8.0
+}]
+
+[node name="SnakeSegment" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_seg")
+animation = &"body"

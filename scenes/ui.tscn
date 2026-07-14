@@ -1,0 +1,434 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_panel.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_pill.png" id="3_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_pill_hover.png" id="4_pill_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_pill_pressed.png" id="5_pill_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pause.png" id="7_btn_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_play.png" id="8_btn_play"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_sound_on.png" id="9_btn_sound_on"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_sound_off.png" id="10_btn_sound_off"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_music_on.png" id="11_btn_music_on"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_music_off.png" id="12_btn_music_off"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_viborita.png" id="13_txt_viborita"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_fin_del_juego.png" id="15_txt_fin"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_pausa.png" id="16_txt_pausa"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_jugar.png" id="17_txt_jugar"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_volver_a_jugar.png" id="18_txt_volver"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_record.png" id="19_txt_record"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_puntaje.png" id="20_txt_puntaje"]
+[ext_resource type="Texture2D" path="res://assets/ui/txt_mejor_puntaje.png" id="21_txt_mejor"]
+[ext_resource type="Script" path="res://scripts/clay_number.gd" id="22_clay_number"]
+
+[sub_resource type="StyleBoxTexture" id="SBT_panel"]
+texture = ExtResource("2_panel")
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 64.0
+texture_margin_bottom = 64.0
+
+[sub_resource type="StyleBoxTexture" id="SBT_pill"]
+texture = ExtResource("3_pill")
+texture_margin_left = 44.0
+texture_margin_top = 40.0
+texture_margin_right = 44.0
+texture_margin_bottom = 40.0
+
+[sub_resource type="StyleBoxTexture" id="SBT_pill_hover"]
+texture = ExtResource("4_pill_hover")
+texture_margin_left = 44.0
+texture_margin_top = 40.0
+texture_margin_right = 44.0
+texture_margin_bottom = 40.0
+
+[sub_resource type="StyleBoxTexture" id="SBT_pill_pressed"]
+texture = ExtResource("5_pill_pressed")
+texture_margin_left = 44.0
+texture_margin_top = 40.0
+texture_margin_right = 44.0
+texture_margin_bottom = 40.0
+
+[node name="UI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="MainMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -235.0
+offset_right = 300.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SBT_panel")
+
+[node name="TitleV" type="TextureRect" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -185.0
+offset_right = 270.0
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_txt_viborita")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RecordRow" type="HBoxContainer" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -28.0
+offset_right = 250.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RecordText" type="TextureRect" parent="MainMenu/RecordRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("19_txt_record")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="RecordNum" type="HBoxContainer" parent="MainMenu/RecordRow"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("22_clay_number")
+digit_height = 30.0
+
+[node name="StartButton" type="Button" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 30.0
+offset_right = 150.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("SBT_pill")
+theme_override_styles/hover = SubResource("SBT_pill_hover")
+theme_override_styles/pressed = SubResource("SBT_pill_pressed")
+
+[node name="JugarImg" type="TextureRect" parent="MainMenu/StartButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 12.0
+offset_right = -26.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_txt_jugar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameOverMenu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="GameOverMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -235.0
+offset_right = 300.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SBT_panel")
+
+[node name="FinImg" type="TextureRect" parent="GameOverMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -190.0
+offset_right = 270.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_txt_fin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreRow" type="HBoxContainer" parent="GameOverMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -92.0
+offset_right = 260.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ScoreText" type="TextureRect" parent="GameOverMenu/ScoreRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("20_txt_puntaje")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ScoreNum" type="HBoxContainer" parent="GameOverMenu/ScoreRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("22_clay_number")
+digit_height = 40.0
+
+[node name="BestRow" type="HBoxContainer" parent="GameOverMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -38.0
+offset_right = 260.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BestText" type="TextureRect" parent="GameOverMenu/BestRow"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("21_txt_mejor")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="BestNum" type="HBoxContainer" parent="GameOverMenu/BestRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("22_clay_number")
+digit_height = 30.0
+
+[node name="RestartButton" type="Button" parent="GameOverMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = 40.0
+offset_right = 170.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("SBT_pill")
+theme_override_styles/hover = SubResource("SBT_pill_hover")
+theme_override_styles/pressed = SubResource("SBT_pill_pressed")
+
+[node name="VolverImg" type="TextureRect" parent="GameOverMenu/RestartButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 14.0
+offset_right = -22.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_txt_volver")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HUD" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 460.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="PuntajeText" type="TextureRect" parent="HUD/Row"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("20_txt_puntaje")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ScoreNum" type="HBoxContainer" parent="HUD/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("22_clay_number")
+digit_height = 36.0
+
+[node name="PausePanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -100.0
+offset_right = 210.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SBT_panel")
+
+[node name="PausaImg" type="TextureRect" parent="PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -45.0
+offset_right = 160.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_txt_pausa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseButton" type="TextureButton" parent="Buttons"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 16.0
+offset_right = -168.0
+offset_bottom = 80.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_btn_pause")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SoundButton" type="TextureButton" parent="Buttons"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_top = 16.0
+offset_right = -92.0
+offset_bottom = 80.0
+grow_horizontal = 0
+texture_normal = ExtResource("9_btn_sound_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MusicButton" type="TextureButton" parent="Buttons"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 80.0
+grow_horizontal = 0
+texture_normal = ExtResource("11_btn_music_on")
+ignore_texture_size = true
+stretch_mode = 5

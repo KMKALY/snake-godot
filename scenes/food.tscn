@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/food.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/clay_apple_1.png" id="2_a1"]
+[ext_resource type="Texture2D" path="res://assets/clay_apple_2.png" id="3_a2"]
+[ext_resource type="Texture2D" path="res://assets/clay_apple_3.png" id="4_a3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_food"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_a3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[node name="Food" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("SpriteFrames_food")
+animation = &"idle"
